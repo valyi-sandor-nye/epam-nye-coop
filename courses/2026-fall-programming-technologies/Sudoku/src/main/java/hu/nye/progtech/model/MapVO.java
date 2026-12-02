@@ -96,51 +96,62 @@ public final class MapVO {
                 .build();
     }
 
-    public int getValue(int row, int column){
+    public int getValue(int row, int column)
+    {
         return map[row][column];
     }
 
-    public boolean getFixed(int row, int column){
+    public boolean getFixed(int row, int column)
+    {
         return fixed[row][column];
     }
 
-    public static Builder builder() {
+    public static Builder builder()
+    {
         return new Builder();
     }
 
-    public static final class Builder {
+    public static final class Builder
+    {
 
         private int numberOfRows;
         private int numberOfColumns;
         private int[][] map;
         private boolean[][] fixed;
 
-        public Builder withNumberOfRows(int numberOfRows) {
+        public Builder withNumberOfRows(int numberOfRows)
+        {
             this.numberOfRows = numberOfRows;
             return this;
         }
 
-        public Builder withNumberOfColumns(int numberOfColumns) {
+        public Builder withNumberOfColumns(int numberOfColumns)
+        {
             this.numberOfColumns = numberOfColumns;
             return this;
         }
 
-        public Builder withMap(int[][] map) {
+        public Builder withMap(int[][] map)
+        {
             this.map = map;
             return this;
         }
 
-        public Builder withFixed(boolean[][] fixed) {
+        public Builder withFixed(boolean[][] fixed)
+        {
             this.fixed = fixed;
             return this;
         }
 
-        public MapVO build() {
-            if (numberOfRows <= 0 || numberOfColumns <= 0 ){
+        public MapVO build()
+        {
+            if (numberOfRows <= 0 || numberOfColumns <= 0 )
+            {
                 throw new IllegalStateException("A tabla nem lehet kisseb mint nulla.");
             }
 
-            if (map == null || fixed == null){
+            if (map == null || fixed == null)
+            {
                 throw new IllegalStateException("A map es a fixed nem lehet null.");
             }
 
